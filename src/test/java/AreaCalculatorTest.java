@@ -19,8 +19,14 @@ public class AreaCalculatorTest {
 
     @Test
     void getAreaOfCircle() {
-        AreaCalculator areaCalculator = new AreaCalculator(10);
+        AreaCalculator areaCalculator = new AreaCalculator("CIRCLE", 10);
         assertEquals(100.0 * Math.PI, areaCalculator.calculateArea(), 0.0);
+    }
+
+    @Test
+    void getAreaOfSquare() {
+        AreaCalculator areaCalculator = new AreaCalculator("SQUARE", 5);
+        assertEquals(25d, areaCalculator.calculateArea(), 0.0);
     }
 
 }

@@ -1,32 +1,38 @@
 package org.example;
 
+import org.example.shapes.*;
+
+import java.util.*;
+import java.util.function.Function;
+
 public class AreaCalculator {
 
-    private double length;
-    private double height;
-    private double radius;
+    private double[] dims;
     private final String shape;
 
+    private static final Map<String, Function<double[], Shape>> shapes = registerShapes();
+
     public AreaCalculator(String shape,
-                          double length,
-                          double height) {
+                          double... dims) {
         this.shape = shape;
-        this.length = length;
-        this.height = height;
+        this.dims = dims;
     }
 
-    public AreaCalculator(double radius) {
-        this.shape = "CIRCLE";
-        this.radius = radius;
+    private static Map<String, Function<double[], Shape>> registerShapes() {
+        Map<String, Function<double[], Shape>> shapes = new HashMap<>();
+
+        shapes.put("RECTANGLE", dims -> new Rectangle(dims[0], dims[1]));
+        shapes.put("TRIANGLE", dims -> new Triangle(dims[0], dims[1]));
+        shapes.put("CIRCLE", dims -> new Circle(dims[0]));
+        shapes.put("SQUARE", dims -> new Square(dims[0]));
+        return shapes;
     }
 
     public double calculateArea() {
-        return switch (shape) {
-            case "RECTANGLE" -> length * height;
-            case "TRIANGLE" -> (length * height) / 2;
-            case "CIRCLE" -> Math.PI * Math.pow(radius, 2);
-            default -> 0d;
-        };
-
+        Function<double[], Shape> factory = shapes.get(shape);
+        if (factory != null) {
+            return shapes.get(shape).apply(dims).area();
+        }
+        return 0;
     }
 }
