@@ -15,4 +15,9 @@ public class Rectangle implements Shape {
     public double area() {
         return height * length;
     }
+
+    @Override
+    public String toString() {
+        return null;
+    }
 }
