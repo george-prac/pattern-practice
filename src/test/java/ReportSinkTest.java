@@ -13,11 +13,11 @@ public class ReportSinkTest {
 
     private List<String> createResultList() {
         List<String> results = new ArrayList<>();
-        results.add("Shape: Rectangle, Area: 100.0");
-        results.add("Shape: Rectangle, Area: 120.0");
-        results.add("Shape: Square, Area: 121.0");
-        results.add("Shape: Triangle, Area: 10.0");
-        results.add("Shape: Circle, Area: 201.06192982974676");
+        results.add("Shape: Rectangle, Area: 100,00");
+        results.add("Shape: Rectangle, Area: 120,00");
+        results.add("Shape: Square, Area: 121,00");
+        results.add("Shape: Triangle, Area: 10,00");
+        results.add("Shape: Circle, Area: 201,06");
         return results;
     }
 

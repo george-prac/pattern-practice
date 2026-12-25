@@ -17,15 +17,11 @@ public class AreaReport {
     private String createReport() {
         return shapeList.stream()
                 .map(this::addRecordToReport)
-                .collect(Collectors.joining());
+                .collect(Collectors.joining("\n"));
     }
 
     private String addRecordToReport(Shape shape) {
-        return "".concat("Shape: ")
-                .concat(shape.getClass().getSimpleName())
-                .concat(", Area: ")
-                .concat(String.valueOf(shape.area()))
-                .concat("\n");
+        return String.format("Shape: %s, Area: %.2f", shape.getClass().getSimpleName(), shape.area());
     }
 
     public void createAreaReport(ReportSink reportSink) {

@@ -1,12 +1,6 @@
 package org.example.shapes;
 
-public class Square implements Shape {
-
-    private final double length;
-
-    public Square(double length) {
-        this.length = length;
-    }
+public record Square(double length) implements Shape {
 
     @Override
     public double area() {
