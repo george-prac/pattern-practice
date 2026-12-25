@@ -4,30 +4,32 @@ import org.example.reports.ReportSink;
 import org.example.shapes.Shape;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AreaReport {
 
     private final List<Shape> shapeList;
-    private String report = "";
 
     public AreaReport(List<Shape> shapeList) {
         this.shapeList = shapeList;
     }
 
-    private void createReport() {
-        shapeList.forEach(this::addRecordToReport);
+    private String createReport() {
+        return shapeList.stream()
+                .map(this::addRecordToReport)
+                .collect(Collectors.joining());
     }
 
-    private void addRecordToReport(Shape shape) {
-        this.report = this.report.concat("Shape: ")
-                .concat(shape.getClass().getCanonicalName())
-                .concat("Area: ")
+    private String addRecordToReport(Shape shape) {
+        return "".concat("Shape: ")
+                .concat(shape.getClass().getSimpleName())
+                .concat(", Area: ")
                 .concat(String.valueOf(shape.area()))
                 .concat("\n");
     }
 
     public void createAreaReport(ReportSink reportSink) {
-        createReport();
+        String report = createReport();
         reportSink.report(report);
     }
 

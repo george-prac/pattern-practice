@@ -16,11 +16,11 @@ public class ReportSinkTest {
 
     private List<String> createResultList() {
         List<String> results = new ArrayList<>();
-        results.add("100");
-        results.add("120");
-        results.add("121");
-        results.add("10");
-        results.add("201.06192982974676");
+        results.add("Shape: Rectangle, Area: 100.0");
+        results.add("Shape: Rectangle, Area: 120.0");
+        results.add("Shape: Square, Area: 121.0");
+        results.add("Shape: Triangle, Area: 10.0");
+        results.add("Shape: Circle, Area: 201.06192982974676");
         return results;
     }
 
@@ -54,6 +54,6 @@ public class ReportSinkTest {
         assertEquals(5, reportLines.size());
 
         IntStream.range(0, reportLines.size())
-                .forEach( i -> assertTrue(reportLines.get(i).contains(results.get(i))));
+                .forEach( i -> assertTrue(reportLines.get(i).equalsIgnoreCase(results.get(i))));
     }
 }
