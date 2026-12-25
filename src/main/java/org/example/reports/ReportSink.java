@@ -1,12 +1,6 @@
 package org.example.reports;
 
-import org.example.shapes.Shape;
+public interface ReportSink {
 
-import java.util.List;
-import java.util.Map;
-
-public interface ReportSink<E> {
-
-    void reportArea(Map<String, E> report);
-    void reportArea(List<Shape> shapeList);
+    void report(String report);
 }
