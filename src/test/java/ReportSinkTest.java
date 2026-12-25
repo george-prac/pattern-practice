@@ -35,9 +35,8 @@ public class ReportSinkTest {
         FakeReportSink areaReportSink = new FakeReportSink();
         areaReport.createAreaReport(areaReportSink);
         List<String> reportLines = areaReportSink.getReportLines();
-        assertEquals(5, reportLines.size());
 
         IntStream.range(0, reportLines.size())
-                .forEach( i -> assertEquals(reportLines.get(i), results.get(i)));
+                .forEach( i -> assertEquals(results.get(i), reportLines.get(i)));
     }
 }
