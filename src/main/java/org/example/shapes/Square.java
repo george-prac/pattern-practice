@@ -1,6 +1,6 @@
 package org.example.shapes;
 
-public class Square implements Shape{
+public class Square implements Shape {
 
     private final double length;
 

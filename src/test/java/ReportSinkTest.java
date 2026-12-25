@@ -4,7 +4,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -35,8 +34,6 @@ public class ReportSinkTest {
         FakeReportSink areaReportSink = new FakeReportSink();
         areaReport.createAreaReport(areaReportSink);
         List<String> reportLines = areaReportSink.getReportLines();
-
-        IntStream.range(0, reportLines.size())
-                .forEach( i -> assertEquals(results.get(i), reportLines.get(i)));
+        assertEquals(results, reportLines);
     }
 }
